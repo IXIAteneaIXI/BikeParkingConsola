@@ -109,43 +109,66 @@ def menu_principal():
 # ---------------------------------------------------------------------------
 
 def anadir_usuario():
-    # TODO: pide los datos de un usuario y lo guarda en usuarios.csv si es válido.
-    # Pasos:
-    # 1. Pide DNI, nombre y email con tres input().
-    # 2. Normaliza cada dato con validators.normalizar_dni(),
-    #    validators.normalizar_texto() y validators.normalizar_email().
-    # 3. Comprueba con validators.campo_no_vacio() que DNI, nombre y email no
-    #    estén vacíos. Si alguno lo está, muestra un "ERROR: ..." y termina.
-    # 4. Comprueba el DNI con validators.es_dni_valido(). Debe tener 8 dígitos
-    #    y una letra final. Si no es válido, muestra un "ERROR: ..." y termina.
-    # 5. Comprueba el email con validators.es_email_valido(). Si no es válido,
-    #    muestra un "ERROR: ..." y termina.
-    # 6. Lee usuarios.csv con csv_utils.leer_csv_dic(config.USUARIOS_PATH).
-    # 7. Comprueba con validators.es_dni_unico() y validators.es_email_unico()
-    #    que no estén ya registrados. Si alguno se repite, "ERROR: ..." y termina.
-    # 8. Añade al final de la lista un diccionario con las claves "dni",
-    #    "nombre" y "email".
-    # 9. Guarda la lista con csv_utils.escribir_csv_dic() usando
-    #    config.USUARIOS_CAMPOS.
-    # 10. Si todo ha ido bien, muestra "OK: usuario <DNI> añadido correctamente."
-    pass
+    dni = validators.normalizar_dni(input("DNI: "))
+    nombre = validators.normalizar_texto(input("Nombre: "))
+    email = validators.normalizar_email(input("Email: "))
+    if (
+        not validators.campo_no_vacio(dni)
+        or not validators.campo_no_vacio(nombre)
+        or not validators.campo_no_vacio(email)
+    ):
+        print("ERROR: todos los campos son obligatorios.")
+        return
+    if not validators.es_dni_valido(dni):
+        print("ERROR: el DNI debe tener 8 dígitos seguidos de una letra.")
+        return
+    if not validators.es_email_valido(email):
+        print("ERROR: el formato del correo electrónico no es válido.")
+        return
+    usuarios = csv_utils.leer_csv_dic(config.USUARIOS_PATH)
+    if not validators.es_dni_unico(dni, usuarios):
+        print(f"ERROR: ya existe un usuario con el DNI {dni}.")
+        return
+    if not validators.es_email_unico(email, usuarios):
+        print(f"ERROR: ya existe un usuario con el email {email}.")
+        return
+    usuarios.append({
+        "dni": dni,
+        "nombre": nombre,
+        "email": email,
+    })
+    csv_utils.escribir_csv_dic(
+        config.USUARIOS_PATH,
+        usuarios,
+        config.USUARIOS_CAMPOS,
+    )
+    print(f"OK: usuario {dni} añadido correctamente.")
 
 
 def eliminar_usuario():
-    # TODO: elimina un usuario de usuarios.csv si existe y no tiene bicicletas.
-    # Pasos:
-    # 1. Pide el DNI con input() y normalízalo con validators.normalizar_dni().
-    # 2. Si el DNI está vacío (validators.campo_no_vacio()), muestra "ERROR: ..."
-    #    y termina.
-    # 3. Lee usuarios.csv y comprueba con validators.existe_usuario() que el
-    #    usuario existe. Si no existe, "ERROR: ..." y termina.
-    # 4. Lee bicis.csv y comprueba con validators.usuario_tiene_bicis(). Si
-    #    tiene bicicletas, "ERROR: ..." y termina sin borrar nada.
-    # 5. Crea una lista nueva sin el usuario eliminado, recorriendo la lista
-    #    con un bucle for y añadiendo los demás usuarios.
-    # 6. Guarda la lista nueva con csv_utils.escribir_csv_dic().
-    # 7. Muestra "OK: usuario <DNI> eliminado correctamente."
-    pass
+    dni = validators.normalizar_dni(input("DNI del usuario a eliminar: "))
+
+    if not validators.campo_no_vacio(dni):
+        print("ERROR: el DNI no puede estar vacío.")
+        return
+    usuarios = csv_utils.leer_csv_dic(config.USUARIOS_PATH)
+    if not validators.existe_usuario(dni, usuarios):
+        print(f"ERROR: no existe ningún usuario con el DNI {dni}.")
+        return
+    bicis = csv_utils.leer_csv_dic(config.BICIS_PATH)
+    if validators.usuario_tiene_bicis(dni, bicis):
+        print(f"ERROR: el usuario {dni} tiene bicicletas registradas y no puede eliminarse.")
+        return
+    nuevos_usuarios = []
+    for usuario in usuarios:
+        if validators.normalizar_dni(usuario.get("dni", "")) != dni:
+            nuevos_usuarios.append(usuario)
+    csv_utils.escribir_csv_dic(
+        config.USUARIOS_PATH,
+        nuevos_usuarios,
+        config.USUARIOS_CAMPOS,
+    )
+    print(f"OK: usuario {dni} eliminado correctamente.")
 
 
 # ---------------------------------------------------------------------------
@@ -259,11 +282,3 @@ if __name__ == "__main__":
     except OSError:
         print("ERROR: no se ha podido acceder a los ficheros CSV.")
 
-
-if __name__ == "__main__":
-    # TODO: llama a main() protegiéndolo con try/except para que el programa no
-    # termine mostrando una traza técnica.
-    # - Captura KeyboardInterrupt y EOFError: muestra una despedida y no hagas
-    #   nada más.
-    # - Captura OSError: muestra un mensaje de error sobre los ficheros CSV.
-    main()
