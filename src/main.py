@@ -176,40 +176,62 @@ def eliminar_usuario():
 # ---------------------------------------------------------------------------
 
 def anadir_bici():
-    # TODO: pide los datos de una bicicleta y la guarda en bicis.csv si es válida.
-    # Pasos:
-    # 1. Pide número de serie del cuadro, DNI del propietario, marca y modelo.
-    # 2. Normaliza los datos con validators.normalizar_texto() y, para el DNI,
-    #    con validators.normalizar_dni().
-    # 3. Comprueba con validators.campo_no_vacio() que los cuatro datos no
-    #    estén vacíos. Si alguno lo está, "ERROR: ..." y termina.
-    # 4. Lee usuarios.csv y comprueba con validators.existe_usuario() que el
-    #    propietario existe. Si no existe, "ERROR: ..." y termina.
-    # 5. Lee bicis.csv y comprueba con validators.es_serie_unica() que la serie
-    #    no está repetida. Si ya existe, "ERROR: ..." y termina.
-    # 6. Añade al final de la lista un diccionario con las claves
-    #    "serie_cuadro", "dni_usuario", "marca" y "modelo".
-    # 7. Guarda la lista con csv_utils.escribir_csv_dic() usando
-    #    config.BICIS_CAMPOS.
-    # 8. Muestra "OK: bicicleta <SERIE> añadida correctamente."
-    pass
-
+    serie = validators.normalizar_texto(input("Número de serie del cuadro: "))
+    dni_usuario = validators.normalizar_dni(input("DNI del propietario: "))
+    marca = validators.normalizar_texto(input("Marca: "))
+    modelo = validators.normalizar_texto(input("Modelo: "))
+    if (
+        not validators.campo_no_vacio(serie)
+        or not validators.campo_no_vacio(dni_usuario)
+        or not validators.campo_no_vacio(marca)
+        or not validators.campo_no_vacio(modelo)
+    ):
+        print("ERROR: todos los campos son obligatorios.")
+        return
+    usuarios = csv_utils.leer_csv_dic(config.USUARIOS_PATH)
+    if not validators.existe_usuario(dni_usuario, usuarios):
+        print(f"ERROR: no existe ningún usuario con el DNI {dni_usuario}.")
+        return
+    bicis = csv_utils.leer_csv_dic(config.BICIS_PATH)
+    if not validators.es_serie_unica(serie, bicis):
+        print(f"ERROR: ya existe una bicicleta con la serie {serie}.")
+        return
+    bicis.append({
+        "serie_cuadro": serie,
+        "dni_usuario": dni_usuario,
+        "marca": marca,
+        "modelo": modelo,
+    })
+    csv_utils.escribir_csv_dic(
+        config.BICIS_PATH,
+        bicis,
+        config.BICIS_CAMPOS,
+    )
+    print(f"OK: bicicleta {serie} añadida correctamente.")
 
 def eliminar_bici():
-    # TODO: elimina una bicicleta de bicis.csv si existe y está fuera del parking.
-    # Pasos:
-    # 1. Pide el número de serie con input() y normalízalo con
-    #    validators.normalizar_texto().
-    # 2. Si está vacío, "ERROR: ..." y termina.
-    # 3. Lee bicis.csv y comprueba con validators.existe_bici() que existe.
-    #    Si no existe, "ERROR: ..." y termina.
-    # 4. Lee registros.csv y comprueba con validators.puede_entrar() que la bici
-    #    no está dentro. Si está dentro, "ERROR: ..." y termina sin borrar nada.
-    # 5. Crea una lista nueva sin esa bicicleta, recorriéndola con un bucle for.
-    # 6. Guarda la lista nueva con csv_utils.escribir_csv_dic(). No toques
-    #    registros.csv: el historial se conserva siempre.
-    # 7. Muestra "OK: bicicleta <SERIE> eliminada correctamente."
-    pass
+    serie = validators.normalizar_texto(input("Número de serie del cuadro: "))
+    if not validators.campo_no_vacio(serie):
+        print("ERROR: el número de serie es obligatorio.")
+        return
+    bicis = csv_utils.leer_csv_dic(config.BICIS_PATH)
+    if not validators.existe_bici(serie, bicis):
+        print(f"ERROR: no existe ninguna bicicleta con la serie {serie}.")
+        return
+    registros = csv_utils.leer_csv_dic(config.REGISTROS_PATH)
+    if not validators.puede_entrar(serie, registros):
+        print(f"ERROR: la bicicleta {serie} está dentro del parking y no se puede eliminar.")
+        return
+    bicis_nuevas = []
+    for bici in bicis:
+        if bici["serie_cuadro"] != serie:
+            bicis_nuevas.append(bici)
+    csv_utils.escribir_csv_dic(
+        config.BICIS_PATH,
+        bicis_nuevas,
+        config.BICIS_CAMPOS,
+    )
+    print(f"OK: bicicleta {serie} eliminada correctamente.")
 
 
 # ---------------------------------------------------------------------------
