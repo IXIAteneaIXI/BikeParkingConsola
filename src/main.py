@@ -41,7 +41,7 @@ def ahora():
 
 def mostrar_menu_principal():
     print()
-    print("===== SISTEMA DE PARKING DE BICIS =====")
+    print("==🚲== SISTEMA DE PARKING DE BICIS ==🚲==")
     print("1) Gestión de usuarios y bicis")
     print("2) Registrar ENTRADA (IN)")
     print("3) Registrar SALIDA (OUT)")
@@ -109,26 +109,22 @@ def menu_principal():
 # ---------------------------------------------------------------------------
 
 def anadir_usuario():
+    usuarios = csv_utils.leer_csv_dic(config.USUARIOS_PATH)
     dni = validators.normalizar_dni(input("DNI: "))
-    nombre = validators.normalizar_texto(input("Nombre: "))
-    email = validators.normalizar_email(input("Email: "))
-    if (
-        not validators.campo_no_vacio(dni)
-        or not validators.campo_no_vacio(nombre)
-        or not validators.campo_no_vacio(email)
-    ):
-        print("ERROR: todos los campos son obligatorios.")
-        return
     if not validators.es_dni_valido(dni):
         print("ERROR: el DNI debe tener 8 dígitos seguidos de una letra.")
         return
+    if not validators.es_dni_unico(dni, usuarios):
+            print(f"ERROR: ya existe un usuario con el DNI {dni}.")
+            return
+    nombre = validators.normalizar_texto(input("Nombre: "))
+    if not validators.campo_no_vacio(nombre):
+        print("ERROR: el nombre es obligatorio.")
+        return
+    email = validators.normalizar_email(input("Email: "))
     if not validators.es_email_valido(email):
         print("ERROR: el formato del correo electrónico no es válido.")
-        return
-    usuarios = csv_utils.leer_csv_dic(config.USUARIOS_PATH)
-    if not validators.es_dni_unico(dni, usuarios):
-        print(f"ERROR: ya existe un usuario con el DNI {dni}.")
-        return
+        return   
     if not validators.es_email_unico(email, usuarios):
         print(f"ERROR: ya existe un usuario con el email {email}.")
         return
@@ -176,8 +172,19 @@ def eliminar_usuario():
 # ---------------------------------------------------------------------------
 
 def anadir_bici():
+    bicis = csv_utils.leer_csv_dic(config.BICIS_PATH)
     serie = validators.normalizar_texto(input("Número de serie del cuadro: "))
+    if not validators.campo_no_vacio(serie):
+        print("ERROR: el número de serie es obligatorio.")
+        return
+    if not validators.es_serie_unica(serie, bicis):
+            print(f"ERROR: ya existe una bicicleta con la serie {serie}.")
+            return
+    usuarios = csv_utils.leer_csv_dic(config.USUARIOS_PATH)
     dni_usuario = validators.normalizar_dni(input("DNI del propietario: "))
+    if not validators.existe_usuario(dni_usuario, usuarios):
+            print(f"ERROR: no existe ningún usuario con el DNI {dni_usuario}.")
+            return
     marca = validators.normalizar_texto(input("Marca: "))
     modelo = validators.normalizar_texto(input("Modelo: "))
     if (
@@ -187,15 +194,7 @@ def anadir_bici():
         or not validators.campo_no_vacio(modelo)
     ):
         print("ERROR: todos los campos son obligatorios.")
-        return
-    usuarios = csv_utils.leer_csv_dic(config.USUARIOS_PATH)
-    if not validators.existe_usuario(dni_usuario, usuarios):
-        print(f"ERROR: no existe ningún usuario con el DNI {dni_usuario}.")
-        return
-    bicis = csv_utils.leer_csv_dic(config.BICIS_PATH)
-    if not validators.es_serie_unica(serie, bicis):
-        print(f"ERROR: ya existe una bicicleta con la serie {serie}.")
-        return
+        return   
     bicis.append({
         "serie_cuadro": serie,
         "dni_usuario": dni_usuario,
@@ -239,47 +238,73 @@ def eliminar_bici():
 # ---------------------------------------------------------------------------
 
 def registrar_entrada():
-    # TODO: registra un movimiento IN si la bicicleta existe y está fuera.
-    # Pasos:
-    # 1. Pide el número de serie y normalízalo con validators.normalizar_texto().
-    # 2. Si está vacío, "ERROR: ..." y termina.
-    # 3. Lee bicis.csv y busca la bici con validators.buscar_bici(). Si es None,
-    #    "ERROR: ..." y termina.
-    # 4. Toma el DNI de la bici con bici.get("dni_usuario", "") y normalízalo con
-    #    validators.normalizar_dni().
-    # 5. Lee usuarios.csv y comprueba con validators.existe_usuario() que el
-    #    propietario existe. Si no existe, "ERROR: ..." y termina.
-    # 6. Lee registros.csv y comprueba con validators.puede_entrar() que la bici
-    #    está fuera. Si ya está dentro, "ERROR: ..." y termina.
-    # 7. Añade al final de la lista de registros un diccionario con las claves
-    #    "timestamp" (usa ahora()), "accion" (config.ACCION_ENTRADA),
-    #    "serie_cuadro" y "dni_usuario".
-    # 8. Guarda la lista con csv_utils.escribir_csv_dic() usando
-    #    config.REGISTROS_CAMPOS. No borres los movimientos anteriores.
-    # 9. Muestra "OK: entrada registrada para la bicicleta <SERIE>."
-    pass
+    serie = validators.normalizar_texto(input("Número de serie del cuadro: "))
+    if not validators.campo_no_vacio(serie):
+        print("ERROR: el número de serie es obligatorio.")
+        return
+    bicis = csv_utils.leer_csv_dic(config.BICIS_PATH)
+    bici = validators.buscar_bici(serie, bicis)
+    if bici is None:
+        print(f"ERROR: no existe ninguna bicicleta con la serie {serie}.")
+        return
+    dni_usuario = validators.normalizar_dni(bici.get("dni_usuario", ""))
+    usuarios = csv_utils.leer_csv_dic(config.USUARIOS_PATH)
+    if not validators.existe_usuario(dni_usuario, usuarios):
+        print(f"ERROR: no existe el propietario con DNI {dni_usuario}.")
+        return
+    registros = csv_utils.leer_csv_dic(config.REGISTROS_PATH)
+    if not validators.puede_entrar(serie, registros):
+        print(f"ERROR: la bicicleta {serie} ya está dentro del parking.")
+        return
+    registros.append(
+        {
+            "timestamp": ahora(),
+            "accion": config.ACCION_ENTRADA,
+            "serie_cuadro": serie,
+            "dni_usuario": dni_usuario,
+        }
+    )
+    csv_utils.escribir_csv_dic(
+        config.REGISTROS_PATH,
+        registros,
+        config.REGISTROS_CAMPOS,
+    )
+    print(f"OK: entrada registrada para la bicicleta {serie}.")
 
 
 def registrar_salida():
-    # TODO: registra un movimiento OUT si la bicicleta existe y está dentro.
-    # Pasos:
-    # 1. Pide el número de serie y normalízalo con validators.normalizar_texto().
-    # 2. Si está vacío, "ERROR: ..." y termina.
-    # 3. Lee bicis.csv y busca la bici con validators.buscar_bici(). Si es None,
-    #    "ERROR: ..." y termina.
-    # 4. Toma el DNI de la bici con bici.get("dni_usuario", "") y normalízalo con
-    #    validators.normalizar_dni().
-    # 5. Lee usuarios.csv y comprueba con validators.existe_usuario() que el
-    #    propietario existe. Si no existe, "ERROR: ..." y termina.
-    # 6. Lee registros.csv y comprueba con validators.puede_salir() que la bici
-    #    está dentro. Si no está dentro, "ERROR: ..." y termina.
-    # 7. Añade al final de la lista de registros un diccionario con las claves
-    #    "timestamp" (usa ahora()), "accion" (config.ACCION_SALIDA),
-    #    "serie_cuadro" y "dni_usuario".
-    # 8. Guarda la lista con csv_utils.escribir_csv_dic() usando
-    #    config.REGISTROS_CAMPOS. No borres los movimientos anteriores.
-    # 9. Muestra "OK: salida registrada para la bicicleta <SERIE>."
-    pass
+    serie = validators.normalizar_texto(input("Número de serie del cuadro: "))
+    if not validators.campo_no_vacio(serie):
+        print("ERROR: el número de serie es obligatorio.")
+        return
+    bicis = csv_utils.leer_csv_dic(config.BICIS_PATH)
+    bici = validators.buscar_bici(serie, bicis)
+    if bici is None:
+        print(f"ERROR: no existe ninguna bicicleta con la serie {serie}.")
+        return
+    dni_usuario = validators.normalizar_dni(bici.get("dni_usuario", ""))
+    usuarios = csv_utils.leer_csv_dic(config.USUARIOS_PATH)
+    if not validators.existe_usuario(dni_usuario, usuarios):
+        print(f"ERROR: no existe el propietario con DNI {dni_usuario}.")
+        return
+    registros = csv_utils.leer_csv_dic(config.REGISTROS_PATH)
+    if not validators.puede_salir(serie, registros):
+        print(f"ERROR: la bicicleta {serie} no está dentro del parking.")
+        return
+    registros.append(
+        {
+            "timestamp": ahora(),
+            "accion": config.ACCION_SALIDA,
+            "serie_cuadro": serie,
+            "dni_usuario": dni_usuario,
+        }
+    )
+    csv_utils.escribir_csv_dic(
+        config.REGISTROS_PATH,
+        registros,
+        config.REGISTROS_CAMPOS,
+    )
+    print(f"OK: salida registrada para la bicicleta {serie}.")
 
 
 # ---------------------------------------------------------------------------
