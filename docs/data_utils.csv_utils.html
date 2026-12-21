@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module data_utils.csv_utils</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="data_utils.html" class="white">data_utils</a>.csv_utils</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Cana%5Cdesktop%5Cgithub%5Cproyecto%20-%20sistema%20gestor%20de%20parking%20de%20bicis%20bike%20parking%20%28consola%29%5Cbikeparking%5Cbikeparkingconsola%5Csrc%5Cdata_utils%5Ccsv_utils.py">c:\users\ana\desktop\github\proyecto - sistema gestor de parking de bicis bike parking (consola)\bikeparking\bikeparkingconsola\src\data_utils\csv_utils.py</a></td></tr></table>
+    <p><span class="code">Utilidades&nbsp;para&nbsp;la&nbsp;lectura,&nbsp;escritura&nbsp;y&nbsp;creación&nbsp;de&nbsp;ficheros&nbsp;CSV.<br>
+Centraliza&nbsp;las&nbsp;operaciones&nbsp;sobre&nbsp;los&nbsp;archivos&nbsp;CSV&nbsp;del&nbsp;proyecto&nbsp;BikeParking&nbsp;(usuarios,&nbsp;bicicletas&nbsp;y&nbsp;registros)&nbsp;utilizando&nbsp;el&nbsp;módulo&nbsp;estándar&nbsp;csv&nbsp;y&nbsp;la<br>
+configuración&nbsp;definida&nbsp;en&nbsp;config.py</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="csv.html">csv</a><br>
+</td><td class="multicolumn"><a href="os.html">os</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-asegurar_csvs"><strong>asegurar_csvs</strong></a>()</dt><dd><span class="code">Comprueba&nbsp;si&nbsp;los&nbsp;tres&nbsp;CSV&nbsp;del&nbsp;proyecto&nbsp;existen&nbsp;y,&nbsp;si&nbsp;no&nbsp;existen,&nbsp;los&nbsp;crea&nbsp;vacíos&nbsp;con&nbsp;la&nbsp;cabecera&nbsp;correspondiente</span></dd></dl>
+ <dl><dt><a name="-escribir_csv_dic"><strong>escribir_csv_dic</strong></a>(ruta, filas, campos)</dt><dd><span class="code">Recibe&nbsp;la&nbsp;ruta&nbsp;de&nbsp;un&nbsp;CSV,&nbsp;una&nbsp;lista&nbsp;de&nbsp;diccionarios&nbsp;y&nbsp;una&nbsp;lista&nbsp;de&nbsp;nombres&nbsp;de&nbsp;columnas.&nbsp;Escribe&nbsp;el&nbsp;CSV&nbsp;con&nbsp;esas&nbsp;filas&nbsp;y&nbsp;columnas.&nbsp;<br>
+Si&nbsp;la&nbsp;carpeta&nbsp;que&nbsp;contiene&nbsp;el&nbsp;archivo&nbsp;no&nbsp;existe,&nbsp;la&nbsp;crea</span></dd></dl>
+ <dl><dt><a name="-leer_csv_dic"><strong>leer_csv_dic</strong></a>(ruta)</dt><dd><span class="code">Recibe&nbsp;la&nbsp;ruta&nbsp;de&nbsp;un&nbsp;CSV&nbsp;y&nbsp;devuelve&nbsp;una&nbsp;lista&nbsp;de&nbsp;diccionarios,&nbsp;uno&nbsp;por&nbsp;cada&nbsp;fila&nbsp;del&nbsp;CSV.&nbsp;Cada&nbsp;diccionario&nbsp;tiene&nbsp;como&nbsp;claves&nbsp;los&nbsp;nombres&nbsp;de&nbsp;<br>
+columnas&nbsp;y&nbsp;como&nbsp;valores&nbsp;los&nbsp;datos&nbsp;de&nbsp;esa&nbsp;fila.&nbsp;Si&nbsp;el&nbsp;fichero&nbsp;no&nbsp;existe&nbsp;o&nbsp;está&nbsp;vacío,&nbsp;devuelve&nbsp;una&nbsp;lista&nbsp;vacía.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>BICIS_CAMPOS</strong> = ['serie_cuadro', 'dni_usuario', 'marca', 'modelo']<br>
+<strong>BICIS_PATH</strong> = r'C:\Users\ana\Desktop\GITHUB\Proyecto - Sistema G...la)\BikeParking\BikeParkingConsola\data\bicis.csv'<br>
+<strong>CSV_DELIMITER</strong> = ','<br>
+<strong>CSV_ENCODING</strong> = 'utf-8'<br>
+<strong>CSV_ENCODING_LECTURA</strong> = 'utf-8-sig'<br>
+<strong>REGISTROS_CAMPOS</strong> = ['timestamp', 'accion', 'serie_cuadro', 'dni_usuario']<br>
+<strong>REGISTROS_PATH</strong> = r'C:\Users\ana\Desktop\GITHUB\Proyecto - Sistema G...BikeParking\BikeParkingConsola\data\registros.csv'<br>
+<strong>USUARIOS_CAMPOS</strong> = ['dni', 'nombre', 'email']<br>
+<strong>USUARIOS_PATH</strong> = r'C:\Users\ana\Desktop\GITHUB\Proyecto - Sistema G...\BikeParking\BikeParkingConsola\data\usuarios.csv'</td></tr></table>
+</body></html>
