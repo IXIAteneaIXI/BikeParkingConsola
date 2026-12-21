@@ -16,11 +16,16 @@ from data_utils import csv_utils, validators
 # ---------------------------------------------------------------------------
 
 def pausar():
+    '''Detiene la ejecución del programa hasta que el usuario pulse Enter para volver al menú principal
+No recibe parámetros y no devuelve ningún valor'''
+
     input("Pulsa Enter para volver al menú...")
 
 
 
 def confirmar_salida():
+    '''Solicita confirmación al usuario antes de salir del programa. Devuelve True si el usuario confirma la salida, False en caso contrario
+    Devuelve True si el usuario confirma la salida, False en caso contrario'''
     while True:
         respuesta = input("¿Seguro que quieres salir? (s/n): ").strip().lower()
         if respuesta == "s":
@@ -32,6 +37,8 @@ def confirmar_salida():
 
 
 def ahora():
+    '''Devuelve la fecha y hora actual en el formato definido en config.FORMATO_TIMESTAMP
+No recibe parámetros y devuelve un string con la fecha y hora actual en el formato definido en config.FORMATO_TIMESTAMP'''
     return datetime.now().strftime(config.FORMATO_TIMESTAMP)
 
 
@@ -40,6 +47,8 @@ def ahora():
 # ---------------------------------------------------------------------------
 
 def mostrar_menu_principal():
+    '''Muestra el menú principal del programa en la consola
+    No recibe parámetros y no devuelve ningún valor'''    
     print()
     print("==🚲== SISTEMA DE PARKING DE BICIS ==🚲==")
     print("1) Gestión de usuarios y bicis")
@@ -50,6 +59,8 @@ def mostrar_menu_principal():
 
 
 def mostrar_menu_gestion():
+    '''Muestra el menú de gestión de usuarios y bicis en la consola
+    No recibe parámetros y no devuelve ningún valor'''
     print()
     print("--- GESTIÓN DE USUARIOS Y BICIS ---")
     print("1) Añadir usuario")
@@ -61,6 +72,10 @@ def mostrar_menu_gestion():
 
 
 def menu_gestion():
+    '''Muestra el menú de gestión de usuarios y bicis y gestiona las opciones seleccionadas por el usuario
+    Solicita una opción al usuario y ejecuta la operación correspondiente
+    (añadir o eliminar usuarios y bicicletas) hasta que elige volver ('0')
+    No recibe parámetros y no devuelve ningún valor'''
     continuar = True
     while continuar:
         mostrar_menu_gestion()
@@ -84,6 +99,8 @@ def menu_gestion():
 
 
 def menu_principal():
+    '''Muestra el menú principal del programa y gestiona las opciones seleccionadas por el usuario
+    No recibe parámetros y no devuelve ningún valor'''
     continuar = True
     while continuar:
         mostrar_menu_principal()
@@ -109,6 +126,9 @@ def menu_principal():
 # ---------------------------------------------------------------------------
 
 def anadir_usuario():
+    '''Solicita los datos de un nuevo usuario (DNI, nombre y email) y lo añade al fichero CSV de usuarios
+    Valida que el DNI tenga el formato correcto y sea único, que el nombre no esté vacío y que el email tenga un formato válido y sea único
+    No recibe parámetros y no devuelve ningún valor'''
     usuarios = csv_utils.leer_csv_dic(config.USUARIOS_PATH)
     dni = validators.normalizar_dni(input("DNI: "))
     if not validators.es_dni_valido(dni):
@@ -142,6 +162,9 @@ def anadir_usuario():
 
 
 def eliminar_usuario():
+    '''Solicita el DNI de un usuario y lo elimina del fichero CSV de usuarios
+    Valida que el DNI exista y que el usuario no tenga bicicletas registradas antes de eliminarlo
+    No recibe parámetros y no devuelve ningún valor'''
     dni = validators.normalizar_dni(input("DNI del usuario a eliminar: "))
 
     if not validators.campo_no_vacio(dni):
@@ -172,6 +195,9 @@ def eliminar_usuario():
 # ---------------------------------------------------------------------------
 
 def anadir_bici():
+    '''Solicita los datos de una nueva bicicleta (número de serie, DNI del propietario, marca y modelo) y la añade al fichero CSV de bicicletas
+    Valida que el número de serie sea único y no esté vacío, que el DNI del propietario exista en el fichero de usuarios, y que la marca y modelo no estén vacíos
+    No recibe parámetros y no devuelve ningún valor'''
     bicis = csv_utils.leer_csv_dic(config.BICIS_PATH)
     serie = validators.normalizar_texto(input("Número de serie del cuadro: "))
     if not validators.campo_no_vacio(serie):
@@ -209,6 +235,9 @@ def anadir_bici():
     print(f"OK: bicicleta {serie} añadida correctamente.")
 
 def eliminar_bici():
+    '''Solicita el número de serie de una bicicleta y la elimina del fichero CSV de bicicletas
+    Valida que el número de serie exista y que la bicicleta no esté dentro del parking antes de eliminarla
+    No recibe parámetros y no devuelve ningún valor'''
     serie = validators.normalizar_texto(input("Número de serie del cuadro: "))
     if not validators.campo_no_vacio(serie):
         print("ERROR: el número de serie es obligatorio.")
@@ -238,6 +267,9 @@ def eliminar_bici():
 # ---------------------------------------------------------------------------
 
 def registrar_entrada():
+    '''Solicita el número de serie de una bicicleta y registra su entrada en el parking
+    Valida que el número de serie exista, que el propietario exista y que la bicicleta no esté ya dentro del parking antes de registrar la entrada
+    No recibe parámetros y no devuelve ningún valor'''
     serie = validators.normalizar_texto(input("Número de serie del cuadro: "))
     if not validators.campo_no_vacio(serie):
         print("ERROR: el número de serie es obligatorio.")
@@ -273,6 +305,9 @@ def registrar_entrada():
 
 
 def registrar_salida():
+    '''Solicita el número de serie de una bicicleta y registra su salida del parking
+    Valida que el número de serie exista, que el propietario exista y que la bicicleta esté dentro del parking antes de registrar la salida
+    No recibe parámetros y no devuelve ningún valor'''
     serie = validators.normalizar_texto(input("Número de serie del cuadro: "))
     if not validators.campo_no_vacio(serie):
         print("ERROR: el número de serie es obligatorio.")
@@ -312,6 +347,8 @@ def registrar_salida():
 # ---------------------------------------------------------------------------
 
 def main():
+    '''Función principal del programa. Prepara los ficheros CSV y muestra el menú principal
+    No recibe parámetros y no devuelve ningún valor'''
     try:
         csv_utils.asegurar_csvs()
     except OSError:

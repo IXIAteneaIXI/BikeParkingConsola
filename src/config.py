@@ -3,7 +3,7 @@
 # Este archivo ya está completo: reúne las rutas de los CSV y las constantes
 # que comparten los demás módulos. No necesitas modificarlo.
 # NO escribas docstrings aquí: los redactarás en la Fase 3.
-
+'''define rutas y constantes compartidas por los módulos del proyecto BikeParking, como las rutas de los ficheros CSV y los nombres de sus columnas'''
 from pathlib import Path
 
 # Carpeta raíz del proyecto: la carpeta que contiene src/ y data/.

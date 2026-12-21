@@ -4,7 +4,9 @@
 # NO escribas docstrings en este archivo: los redactarás en la Fase 3.
 # Usa siempre el módulo estándar csv: no separes las líneas con split(","),
 # porque un campo puede contener comas o comillas.
-
+'''Utilidades para la lectura, escritura y creación de ficheros CSV.
+Centraliza las operaciones sobre los archivos CSV del proyecto BikeParking (usuarios, bicicletas y registros) utilizando el módulo estándar csv y la
+configuración definida en config.py'''
 import csv
 import os
 
@@ -24,6 +26,8 @@ from config import (
 
 
 def leer_csv_dic(ruta):
+    '''Recibe la ruta de un CSV y devuelve una lista de diccionarios, uno por cada fila del CSV. Cada diccionario tiene como claves los nombres de 
+    columnas y como valores los datos de esa fila. Si el fichero no existe o está vacío, devuelve una lista vacía.'''
     if not os.path.exists(ruta):
         return []
 
@@ -43,6 +47,8 @@ def leer_csv_dic(ruta):
 
 
 def escribir_csv_dic(ruta, filas, campos):
+    '''Recibe la ruta de un CSV, una lista de diccionarios y una lista de nombres de columnas. Escribe el CSV con esas filas y columnas. 
+    Si la carpeta que contiene el archivo no existe, la crea'''
     carpeta = os.path.dirname(ruta)
     if carpeta and not os.path.exists(carpeta):
         os.makedirs(carpeta, exist_ok=True)
@@ -58,6 +64,7 @@ def escribir_csv_dic(ruta, filas, campos):
             writer.writerow(fila)
 
 def asegurar_csvs():
+    '''Comprueba si los tres CSV del proyecto existen y, si no existen, los crea vacíos con la cabecera correspondiente'''
     archivos = [
         (USUARIOS_PATH, USUARIOS_CAMPOS),
         (BICIS_PATH, BICIS_CAMPOS),
