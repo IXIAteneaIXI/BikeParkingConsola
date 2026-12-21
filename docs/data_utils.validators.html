@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module data_utils.validators</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="data_utils.html" class="white">data_utils</a>.validators</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Cana%5Cdesktop%5Cgithub%5Cproyecto%20-%20sistema%20gestor%20de%20parking%20de%20bicis%20bike%20parking%20%28consola%29%5Cbikeparking%5Cbikeparkingconsola%5Csrc%5Cdata_utils%5Cvalidators.py">c:\users\ana\desktop\github\proyecto - sistema gestor de parking de bicis bike parking (consola)\bikeparking\bikeparkingconsola\src\data_utils\validators.py</a></td></tr></table>
+    <p><span class="code">#&nbsp;PLANTILLA&nbsp;DE&nbsp;src/data_utils/validators.py<br>
+#<br>
+#&nbsp;Aquí&nbsp;vas&nbsp;a&nbsp;escribir&nbsp;funciones&nbsp;pequeñas&nbsp;de&nbsp;validación&nbsp;y&nbsp;normalización.<br>
+#&nbsp;Cada&nbsp;función&nbsp;responde&nbsp;a&nbsp;una&nbsp;sola&nbsp;pregunta&nbsp;sobre&nbsp;un&nbsp;dato.<br>
+#&nbsp;NO&nbsp;escribas&nbsp;docstrings&nbsp;en&nbsp;este&nbsp;archivo:&nbsp;los&nbsp;redactarás&nbsp;en&nbsp;la&nbsp;Fase&nbsp;3.<br>
+#&nbsp;Estas&nbsp;funciones&nbsp;reciben&nbsp;listas&nbsp;de&nbsp;diccionarios&nbsp;y&nbsp;NO&nbsp;leen&nbsp;ni&nbsp;escriben&nbsp;ficheros.</span></p>
+<p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-bici_esta_dentro"><strong>bici_esta_dentro</strong></a>(serie, registros)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;número&nbsp;de&nbsp;serie&nbsp;y&nbsp;una&nbsp;lista&nbsp;de&nbsp;registros&nbsp;(cada&nbsp;registro&nbsp;es&nbsp;un&nbsp;diccionario)&nbsp;y&nbsp;devuelve&nbsp;True&nbsp;si&nbsp;la&nbsp;bicicleta&nbsp;con&nbsp;ese&nbsp;número&nbsp;de&nbsp;serie&nbsp;está&nbsp;<br>
+dentro&nbsp;del&nbsp;parking,&nbsp;o&nbsp;False&nbsp;si&nbsp;está&nbsp;fuera&nbsp;o&nbsp;no&nbsp;tiene&nbsp;registros</span></dd></dl>
+ <dl><dt><a name="-buscar_bici"><strong>buscar_bici</strong></a>(serie, bicis)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;número&nbsp;de&nbsp;serie&nbsp;y&nbsp;una&nbsp;lista&nbsp;de&nbsp;bicicletas&nbsp;(cada&nbsp;bicicleta&nbsp;es&nbsp;un&nbsp;diccionario)&nbsp;y&nbsp;devuelve&nbsp;el&nbsp;diccionario&nbsp;de&nbsp;la&nbsp;bicicleta&nbsp;con&nbsp;ese&nbsp;número&nbsp;<br>
+de&nbsp;serie&nbsp;si&nbsp;existe,&nbsp;o&nbsp;None&nbsp;si&nbsp;no&nbsp;existe</span></dd></dl>
+ <dl><dt><a name="-buscar_usuario"><strong>buscar_usuario</strong></a>(dni, usuarios)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;DNI&nbsp;y&nbsp;una&nbsp;lista&nbsp;de&nbsp;usuarios&nbsp;(cada&nbsp;usuario&nbsp;es&nbsp;un&nbsp;diccionario)&nbsp;y&nbsp;devuelve&nbsp;el&nbsp;diccionario&nbsp;del&nbsp;usuario&nbsp;con&nbsp;ese&nbsp;DNI&nbsp;si&nbsp;existe,<br>
+o&nbsp;None&nbsp;si&nbsp;no&nbsp;existe</span></dd></dl>
+ <dl><dt><a name="-campo_no_vacio"><strong>campo_no_vacio</strong></a>(valor)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;valor&nbsp;y&nbsp;devuelve&nbsp;True&nbsp;si&nbsp;el&nbsp;valor&nbsp;no&nbsp;es&nbsp;None&nbsp;ni&nbsp;una&nbsp;cadena&nbsp;vacía&nbsp;(después&nbsp;de&nbsp;normalizarlo),&nbsp;y&nbsp;False&nbsp;en&nbsp;caso&nbsp;contrario.</span></dd></dl>
+ <dl><dt><a name="-es_dni_unico"><strong>es_dni_unico</strong></a>(dni, usuarios)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;DNI&nbsp;y&nbsp;una&nbsp;lista&nbsp;de&nbsp;usuarios&nbsp;(cada&nbsp;usuario&nbsp;es&nbsp;un&nbsp;diccionario)&nbsp;y&nbsp;devuelve&nbsp;True&nbsp;si&nbsp;el&nbsp;DNI&nbsp;no&nbsp;está&nbsp;presente&nbsp;en&nbsp;la&nbsp;lista&nbsp;de&nbsp;usuarios,&nbsp;<br>
+False&nbsp;en&nbsp;caso&nbsp;contrario.</span></dd></dl>
+ <dl><dt><a name="-es_dni_valido"><strong>es_dni_valido</strong></a>(dni)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;DNI&nbsp;y&nbsp;devuelve&nbsp;True&nbsp;si&nbsp;el&nbsp;DNI&nbsp;tiene&nbsp;el&nbsp;formato&nbsp;correcto&nbsp;(8&nbsp;dígitos&nbsp;seguidos&nbsp;de&nbsp;una&nbsp;letra),&nbsp;y&nbsp;False&nbsp;en&nbsp;caso&nbsp;contrario.</span></dd></dl>
+ <dl><dt><a name="-es_email_unico"><strong>es_email_unico</strong></a>(email, usuarios)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;correo&nbsp;electrónico&nbsp;y&nbsp;una&nbsp;lista&nbsp;de&nbsp;usuarios&nbsp;(cada&nbsp;usuario&nbsp;es&nbsp;un&nbsp;diccionario)&nbsp;y&nbsp;devuelve&nbsp;True&nbsp;si&nbsp;el&nbsp;correo&nbsp;electrónico&nbsp;no&nbsp;está&nbsp;presente&nbsp;<br>
+en&nbsp;la&nbsp;lista&nbsp;de&nbsp;usuarios,&nbsp;False&nbsp;en&nbsp;caso&nbsp;contrario</span></dd></dl>
+ <dl><dt><a name="-es_email_valido"><strong>es_email_valido</strong></a>(email)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;correo&nbsp;electrónico&nbsp;y&nbsp;devuelve&nbsp;True&nbsp;si&nbsp;el&nbsp;correo&nbsp;electrónico&nbsp;tiene&nbsp;un&nbsp;formato&nbsp;válido&nbsp;(una&nbsp;sola&nbsp;@,&nbsp;<br>
+al&nbsp;menos&nbsp;un&nbsp;punto&nbsp;en&nbsp;el&nbsp;dominio,&nbsp;sin&nbsp;espacios),&nbsp;y&nbsp;False&nbsp;en&nbsp;caso&nbsp;contrario.</span></dd></dl>
+ <dl><dt><a name="-es_serie_unica"><strong>es_serie_unica</strong></a>(serie, bicis)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;número&nbsp;de&nbsp;serie&nbsp;y&nbsp;una&nbsp;lista&nbsp;de&nbsp;bicicletas&nbsp;(cada&nbsp;bicicleta&nbsp;es&nbsp;un&nbsp;diccionario)&nbsp;y&nbsp;devuelve&nbsp;True&nbsp;si&nbsp;el&nbsp;número&nbsp;de&nbsp;serie&nbsp;no&nbsp;está&nbsp;presente<br>
+en&nbsp;la&nbsp;lista&nbsp;de&nbsp;bicicletas,&nbsp;False&nbsp;en&nbsp;caso&nbsp;contrario</span></dd></dl>
+ <dl><dt><a name="-existe_bici"><strong>existe_bici</strong></a>(serie, bicis)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;número&nbsp;de&nbsp;serie&nbsp;y&nbsp;una&nbsp;lista&nbsp;de&nbsp;bicicletas&nbsp;(cada&nbsp;bicicleta&nbsp;es&nbsp;un&nbsp;diccionario)&nbsp;y&nbsp;devuelve&nbsp;True&nbsp;si&nbsp;la&nbsp;bicicleta&nbsp;con&nbsp;ese&nbsp;número&nbsp;de&nbsp;serie&nbsp;existe,&nbsp;o&nbsp;False&nbsp;si&nbsp;no&nbsp;existe</span></dd></dl>
+ <dl><dt><a name="-existe_usuario"><strong>existe_usuario</strong></a>(dni, usuarios)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;DNI&nbsp;y&nbsp;una&nbsp;lista&nbsp;de&nbsp;usuarios&nbsp;(cada&nbsp;usuario&nbsp;es&nbsp;un&nbsp;diccionario)&nbsp;y&nbsp;devuelve&nbsp;True&nbsp;si&nbsp;el&nbsp;usuario&nbsp;con&nbsp;ese&nbsp;DNI&nbsp;existe,&nbsp;o&nbsp;False&nbsp;si&nbsp;no&nbsp;existe</span></dd></dl>
+ <dl><dt><a name="-normalizar_dni"><strong>normalizar_dni</strong></a>(dni)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;DNI&nbsp;y&nbsp;devuelve&nbsp;el&nbsp;mismo&nbsp;DNI&nbsp;sin&nbsp;espacios&nbsp;al&nbsp;principio&nbsp;ni&nbsp;al&nbsp;final,&nbsp;y&nbsp;en&nbsp;mayúsculas.&nbsp;Si&nbsp;el&nbsp;DNI&nbsp;es&nbsp;None,&nbsp;devuelve&nbsp;una&nbsp;cadena&nbsp;vacía.</span></dd></dl>
+ <dl><dt><a name="-normalizar_email"><strong>normalizar_email</strong></a>(email)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;correo&nbsp;electrónico&nbsp;y&nbsp;devuelve&nbsp;el&nbsp;mismo&nbsp;correo&nbsp;electrónico&nbsp;sin&nbsp;espacios&nbsp;al&nbsp;principio&nbsp;ni&nbsp;al&nbsp;final,&nbsp;y&nbsp;en&nbsp;minúsculas.&nbsp;Si&nbsp;el&nbsp;correo&nbsp;electrónico&nbsp;es&nbsp;None,&nbsp;devuelve&nbsp;una&nbsp;cadena&nbsp;vacía.</span></dd></dl>
+ <dl><dt><a name="-normalizar_texto"><strong>normalizar_texto</strong></a>(texto)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;texto&nbsp;y&nbsp;devuelve&nbsp;el&nbsp;mismo&nbsp;texto&nbsp;sin&nbsp;espacios&nbsp;al&nbsp;principio&nbsp;ni&nbsp;al&nbsp;final.&nbsp;Si&nbsp;el&nbsp;texto&nbsp;es&nbsp;None,&nbsp;devuelve&nbsp;una&nbsp;cadena&nbsp;vacía.</span></dd></dl>
+ <dl><dt><a name="-puede_entrar"><strong>puede_entrar</strong></a>(serie, registros)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;número&nbsp;de&nbsp;serie&nbsp;y&nbsp;una&nbsp;lista&nbsp;de&nbsp;registros&nbsp;(cada&nbsp;registro&nbsp;es&nbsp;un&nbsp;diccionario)&nbsp;y&nbsp;devuelve&nbsp;True&nbsp;si&nbsp;la&nbsp;bicicleta&nbsp;con&nbsp;ese&nbsp;número&nbsp;de&nbsp;serie&nbsp;<br>
+puede&nbsp;entrar</span></dd></dl>
+ <dl><dt><a name="-puede_salir"><strong>puede_salir</strong></a>(serie, registros)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;número&nbsp;de&nbsp;serie&nbsp;y&nbsp;una&nbsp;lista&nbsp;de&nbsp;registros&nbsp;(cada&nbsp;registro&nbsp;es&nbsp;un&nbsp;diccionario)&nbsp;y&nbsp;devuelve&nbsp;True&nbsp;si&nbsp;la&nbsp;bicicleta&nbsp;con&nbsp;ese&nbsp;número&nbsp;de&nbsp;serie&nbsp;<br>
+puede&nbsp;salir</span></dd></dl>
+ <dl><dt><a name="-ultimo_movimiento"><strong>ultimo_movimiento</strong></a>(serie, registros)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;número&nbsp;de&nbsp;serie&nbsp;y&nbsp;una&nbsp;lista&nbsp;de&nbsp;registros&nbsp;(cada&nbsp;registro&nbsp;es&nbsp;un&nbsp;diccionario)&nbsp;y&nbsp;devuelve&nbsp;el&nbsp;último&nbsp;registro&nbsp;de&nbsp;esa&nbsp;bicicleta&nbsp;si&nbsp;existe,<br>
+o&nbsp;None&nbsp;si&nbsp;no&nbsp;existe</span></dd></dl>
+ <dl><dt><a name="-usuario_tiene_bicis"><strong>usuario_tiene_bicis</strong></a>(dni, bicis)</dt><dd><span class="code">Recibe&nbsp;un&nbsp;DNI&nbsp;y&nbsp;una&nbsp;lista&nbsp;de&nbsp;bicicletas&nbsp;(cada&nbsp;bicicleta&nbsp;es&nbsp;un&nbsp;diccionario)&nbsp;y&nbsp;devuelve&nbsp;True&nbsp;si&nbsp;el&nbsp;usuario&nbsp;con&nbsp;ese&nbsp;DNI&nbsp;tiene&nbsp;al&nbsp;menos&nbsp;una&nbsp;bicicleta&nbsp;<br>
+registrada,&nbsp;o&nbsp;False&nbsp;si&nbsp;no&nbsp;tiene&nbsp;ninguna</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>ACCION_ENTRADA</strong> = 'IN'</td></tr></table>
+</body></html>
